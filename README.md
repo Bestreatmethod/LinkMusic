@@ -69,9 +69,9 @@ playing --ended--> (前端选择下一首) playing / stopped
 
 ## 发布下载与打包
 
-GitHub Releases v0.1.0 提供 Windows x64 安装包：
+GitHub Releases v0.1.0 提供 Windows x64 安装包（https://github.com/Bestreatmethod/LinkMusic/releases/tag/v0.1.0）：
 
-- `Link Music_0.1.0_x64_en-US.msi`：MSI 安装包（约 25.0 MB）
+- `Link.Music_0.1.0_x64_en-US.msi`：MSI 安装包（约 25.0 MB；GitHub 附件名把原文件名中的空格转成了点，本地构建产物名为 `Link Music_0.1.0_x64_en-US.msi`）
 - `LinkMusic_0.1.0_x64_portable.zip`：免安装便携版（约 25.6 MB，解压后运行 `LinkMusic.exe`，`ffmpeg.exe` 必须与它放在同一目录）
 
 本地已用 `npm run tauri build -- --bundles msi` 打包成功，产物位置：
