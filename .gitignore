@@ -26,3 +26,6 @@ src-tauri/gen/schemas/
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only experiment report (submitted separately, not in GitHub)
+实验报告.txt
