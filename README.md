@@ -67,7 +67,25 @@ playing/paused --stop--> stopped
 playing --ended--> (前端选择下一首) playing / stopped
 ```
 
+## 发布下载与打包
+
+GitHub Releases v0.1.0 提供 Windows x64 安装包：
+
+- `Link Music_0.1.0_x64_en-US.msi`：MSI 安装包（约 25.0 MB）
+- `LinkMusic_0.1.0_x64_portable.zip`：免安装便携版（约 25.6 MB，解压后运行 `LinkMusic.exe`，`ffmpeg.exe` 必须与它放在同一目录）
+
+本地已用 `npm run tauri build -- --bundles msi` 打包成功，产物位置：
+
+- MSI：`src-tauri/target/release/bundle/msi/Link Music_0.1.0_x64_en-US.msi`
+- 未打包可执行文件：`src-tauri/target/release/app.exe` 与同目录 `ffmpeg.exe`（release 版内嵌前端，可脱离 Vite 独立运行）
+
+说明：
+- 安装包语言为 WiX 默认英文（en-US）；未做代码签名，首次运行可能出现 SmartScreen 提示。
+- 打包时 Tauri CLI 需下载 WiX 3.14 工具；如网络受限，可手动把 wix314-binaries.zip 解压到
+  `%LOCALAPPDATA%\tauri\WixTools314` 后重试。
+- 正式分发前建议补齐 MSI/NSIS 中文语言、签名与干净机器安装验证。
+
 ## 已知说明
 
 - 应用标识符 `com.lenovo.app` 保留不变（决定数据库/缓存路径），改名需配套数据迁移
-- 应用未做发布打包；如需分发，执行 `npm run tauri build`（需先确认 ffmpeg sidecar 随包分发）
+- 应用标识符以 `.app` 结尾会有 Tauri 的 macOS 提醒，Windows 不受影响
